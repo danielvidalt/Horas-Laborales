@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Salida semanal</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-band">
+        <div>
+          <p class="eyebrow">Calculadora visual de salida</p>
+          <h1>Calcula tu hora de salida semanal</h1>
+        </div>
+        <div class="week-target" aria-label="Meta semanal">
+          <span>Meta semanal</span>
+          <strong>40 h</strong>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="Datos de trabajo">
+        <fieldset class="mode-control">
+          <legend>Modo</legend>
+          <label>
+            <input type="radio" name="mode" value="two" checked />
+            <span>Dos barras</span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="one" />
+            <span>Una barra</span>
+          </label>
+        </fieldset>
+        <label>
+          <span>Entrada normal</span>
+          <input id="startTime" type="time" value="09:00" />
+        </label>
+        <label>
+          <span>Salida normal</span>
+          <input id="endTime" type="time" value="17:00" />
+        </label>
+        <label>
+          <span>Horas trabajadas</span>
+          <input id="workedHours" type="number" min="0" max="80" step="1" value="32" />
+        </label>
+        <label>
+          <span>Minutos trabajados</span>
+          <input id="workedMinutes" type="number" min="0" max="59" step="1" value="11" />
+        </label>
+        <label>
+          <span>Hora registrada</span>
+          <input id="registeredTime" type="time" value="16:00" />
+        </label>
+        <label>
+          <span>Día registro</span>
+          <input id="registeredDay" list="days" value="Jueves" />
+        </label>
+      </section>
+
+      <section class="summary-strip" aria-live="polite">
+        <div>
+          <span>Tiempo restante</span>
+          <strong id="remainingText">7 h 49 min</strong>
+        </div>
+        <div>
+          <span>Distribución</span>
+          <strong id="distributionText">Jueves 0 h · Viernes 7 h 49 min</strong>
+        </div>
+      </section>
+
+      <section class="timeline-area" aria-label="Barras de salida">
+        <article class="timeline-card" id="dayOneCard">
+          <div class="day-row">
+            <label>
+              <span>Día a calcular</span>
+              <input id="dayOne" list="days" value="Jueves" />
+            </label>
+            <div class="leave-time">
+              <span>Salida</span>
+              <strong id="dayOneLeave">4:00 PM</strong>
+            </div>
+          </div>
+          <div class="bar-wrap">
+            <span class="edge-label" id="dayOneLeft">9:00 AM</span>
+            <input id="dayOneSlider" class="time-slider" type="range" min="540" max="1020" step="1" value="960" />
+            <span class="edge-label" id="dayOneRight">5:00 PM</span>
+          </div>
+          <div class="subnote" id="dayOneNote">Cuenta desde la hora registrada.</div>
+        </article>
+
+        <article class="timeline-card" id="dayTwoCard">
+          <div class="day-row">
+            <label>
+              <span>Segundo día</span>
+              <input id="dayTwo" list="days" value="Viernes" />
+            </label>
+            <div class="leave-time">
+              <span>Salida</span>
+              <strong id="dayTwoLeave">4:49 PM</strong>
+            </div>
+          </div>
+          <div class="bar-wrap">
+            <span class="edge-label" id="dayTwoLeft">9:00 AM</span>
+            <input id="dayTwoSlider" class="time-slider" type="range" min="540" max="1020" step="1" value="1009" />
+            <span class="edge-label" id="dayTwoRight">5:00 PM</span>
+          </div>
+          <div class="subnote" id="dayTwoNote">Cuenta desde la entrada normal.</div>
+        </article>
+      </section>
+
+      <p class="status-message" id="statusMessage"></p>
+    </main>
+
+    <datalist id="days">
+      <option value="Lunes"></option>
+      <option value="Martes"></option>
+      <option value="Miércoles"></option>
+      <option value="Jueves"></option>
+      <option value="Viernes"></option>
+      <option value="Sábado"></option>
+      <option value="Domingo"></option>
+    </datalist>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
